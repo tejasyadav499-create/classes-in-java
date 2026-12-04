@@ -1,0 +1,97 @@
+<html>
+    <head>
+        <title> My Planet Cards</title>
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+                background-color: #e05a5a;
+                padding: 30px;
+                text-align: center;
+            }
+            h1{
+                color: #45d86a;  
+            }
+            p{
+                color:aqua;
+
+            }
+            .cards{
+                display:flex;
+                justify-content: center;
+                gap:20px;
+                margin-top: 20px;
+            }
+            .card{
+                background-color:antiquewhite;
+                border: 3px solid #020202;
+                border-radius: 12px;
+                padding: 20px;
+                width: 200px;
+
+            }
+            .planet-name{
+                font-size:22px;
+                font-weight: bold;
+                color: #0ca0b4;
+
+            }
+            .planet-fact{color
+            : #39871a;
+                font-size: 15px;
+                margin-top: 10px;
+            }
+            button{
+                background-color:darksalmon;
+                color: white;
+                padding: 12px 28px;
+                border-radius: 8px;
+                font-size: 15px;
+                margin-top: 18px;
+                cursor: pointer;
+
+            }
+        </style>
+    </head>
+    <body>
+        <h1>My Planet Cards</h1>
+        <p> use java script class to build planet cards</p>
+        <button onclick="showplanets()">Show Planets</button>
+        <div class="cards">
+            <div id="card1"></div>
+            <div id="card2"></div>
+            <div id="card3"></div>
+        </div>
+        <script>
+             
+             class planet{
+                constructor(name, fact)
+                {
+                    this.name=name;
+                    this.fact=fact;
+
+                }
+                describe(){
+                    return this.name + " : " + this.fact;
+                }
+
+             }
+             function showplanets(){
+                var p1=new planet("Earth","Earth is the third planet from the Sun and the only astronomical object known to harbor life.");
+                var p2=new planet("Mars","Mars is the fourth planet from the Sun and is often referred to as the 'Red Planet' due to its reddish appearance.");
+                var p3=new planet("Jupiter","Jupiter is the fifth planet from the Sun and is the largest planet in our solar system, known for its Great Red Spot and many moons.");
+                document.getElementById("card1").innerHTML="<div class='card'><div class='planet-name'>"+p1.name+"</div>"
+                +"<div class='planet-fact'>"+p1.describe()+"</div></div>";
+                document.getElementById("card2").innerHTML="<div class='card'><div class='planet-name'>"+p2.name+"</div>"
+                +"<div class='planet-fact'>"+p2.describe()+"</div></div>";
+                document.getElementById("card3").innerHTML="<div class='card'><div class='planet-name'>"+p3.name+"</div>"
+                +"<div class='planet-fact'>"+p3.describe()+"</div></div>";
+                    
+                    
+             }
+                
+             
+            
+        </script>
+
+    </body>
+</html>
